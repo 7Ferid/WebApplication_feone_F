@@ -1,0 +1,47 @@
+﻿@using WebApplication_feone_F.ViewModels.MenuViewModels
+@model List<MenuGetVM>
+
+   <div class="container"> 
+       <div class="row-2">
+           <div class="row-2">
+               <a asp-action="Create" class="btn btn-success">Create</a>
+           </div>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Image</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Category Name</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                @foreach(var menu in Model)
+                {
+                     <tr>
+                    <th scope="row">@menu.Id</th>
+                    <td><img src="~/images/@menu.ImagePath" alt="Alternate Text" /></td>
+                    <td>@menu.Name</td>
+                    <td>@menu.Description</td>
+                        <td>$@menu.Price</td>
+                        <td>@menu.CategoryName</td>
+                        <td>
+                           <a asp-action="Update"  asp-route-id="@menu.Id" class="btn btn-warning">Update</a>
+                            <a asp-action="Delete" asp-route-id="@menu.Id" class="btn btn-warning">Delete</a>
+
+                             </td>
+                     
+                </tr>
+                }
+               
+                
+            </tbody>
+        </table>
+
+       </div>
+</div>
